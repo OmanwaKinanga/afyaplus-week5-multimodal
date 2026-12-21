@@ -38,7 +38,7 @@ def do_transcribe(audio_path):
     return r.stdout or r.stderr
 
 
-with gradio.Blocks(title="AfyaPlus Multimodal Assistant") as demo:
+with gr.Blocks(title="AfyaPlus Multimodal Assistant") as demo:
     gr.Markdown("# AfyaPlus Multimodal Assistant")
     with gr.Tab("Image search"):
         q = gr.Textbox(label="Describe what you are looking for")

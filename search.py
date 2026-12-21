@@ -18,17 +18,21 @@ def main():
         raise SystemExit('Usage: python search.py "your query"')
     query = " ".join(sys.argv[1:])
 
+    import open_clip
     import torch
-    import clip
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    model, _ = clip.load("ViT-B/32", device=device)
+    weights = BASE / "models" / "vit_b_32.pth"  # laion2b_e16 checkpoint, downloaded once
+    model, _, _ = open_clip.create_model_and_transforms(
+        "ViT-B-32", pretrained=str(weights))
+    model = model.to(device).eval()
+    tokenizer = open_clip.get_tokenizer("ViT-B-32")
 
     vecs = np.load(INDEX_DIR / "clip_index.npy")
     meta = json.loads((INDEX_DIR / "metadata.json").read_text())
 
     with torch.no_grad():
-        text = clip.tokenize([query]).to(device)
+        text = tokenizer([query]).to(device)
         feat = model.encode_text(text)
         feat = feat / feat.norm(dim=-1, keepdim=True)
         qvec = feat.cpu().numpy()[0]

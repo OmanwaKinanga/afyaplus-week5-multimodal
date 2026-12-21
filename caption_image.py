@@ -1,4 +1,4 @@
-"""Caption an image with BLIP-2 (local fallback) or GPT-4o (if credits).
+"""Caption an image with BLIP (local fallback) or GPT-4o (if credits).
 
 Usage:
     python caption_image.py images/consultation_room.jpg
@@ -6,22 +6,20 @@ Usage:
 """
 import argparse
 import base64
-import os
 from pathlib import Path
 
 
 def caption_blip(path):
-    from transformers import BlipProcessor, Blip2ForConditionalGeneration
+    from transformers import BlipForConditionalGeneration, BlipProcessor
     import torch
     from PIL import Image
 
-    processor = BlipProcessor.from_pretrained("Salesforce/blip2-opt-2.7b")
-    model = Blip2ForConditionalGeneration.from_pretrained(
-        "Salesforce/blip2-opt-2.7b", torch_dtype=torch.float16
-    ).to("cuda" if torch.cuda.is_available() else "cpu")
+    processor = BlipProcessor.from_pretrained("Salesforce/blip-image-captioning-base")
+    model = BlipForConditionalGeneration.from_pretrained("Salesforce/blip-image-captioning-base")
     image = Image.open(path).convert("RGB")
-    inputs = processor(images=image, return_tensors="pt").to(model.device)
-    out = model.generate(**inputs, max_new_tokens=50)
+    inputs = processor(images=image, return_tensors="pt")
+    with torch.no_grad():
+        out = model.generate(**inputs, max_new_tokens=50)
     return processor.decode(out[0], skip_special_tokens=True)
 
 

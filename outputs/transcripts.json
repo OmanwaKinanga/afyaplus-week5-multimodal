@@ -1,0 +1,18 @@
+{
+  "appointment_booking.wav": {
+    "language": "en",
+    "text": "Hello, I would like to book an appointment for a checkup next Tuesday morning."
+  },
+  "emergency.wav": {
+    "language": "en",
+    "text": "My baby is having convulsions. What should I do?"
+  },
+  "insurance_question.wav": {
+    "language": "en",
+    "text": "Can I use my SHIF cover for a dental cleaning?"
+  },
+  "prescription_refill.wav": {
+    "language": "en",
+    "text": "Please I need a refill of my blood pressure medication."
+  }
+}
